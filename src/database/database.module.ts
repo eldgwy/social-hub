@@ -10,7 +10,6 @@ DATABASE_CONNECTION,
 DATABASE_POOL,
 databaseProviders,
 } from './database.provider';
-import { DatabaseConnectionTest } from './database-connection.test';
 
 @Injectable()
 class DatabaseShutdownService implements OnApplicationShutdown {
@@ -25,7 +24,7 @@ class DatabaseShutdownService implements OnApplicationShutdown {
 }
 
 @Module({
-  providers: [...databaseProviders, DatabaseShutdownService, DatabaseConnectionTest],
+  providers: [...databaseProviders, DatabaseShutdownService],
   exports: [DATABASE_POOL, DATABASE_CONNECTION],
 })
 
