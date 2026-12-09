@@ -1,6 +1,7 @@
-import 'dotenv/config';
 import { defineConfig } from 'drizzle-kit';
+import { config } from 'dotenv';
 
+config();
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
